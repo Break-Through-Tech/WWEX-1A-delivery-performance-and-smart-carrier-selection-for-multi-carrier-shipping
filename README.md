@@ -21,7 +21,13 @@ promise and what they actually deliver, while improving carrier selection.
 
 ## 🎯 Project Highlights
 
+Cleaned deliberate data-quality issues in the provided dataset. Created a clean train/validation protocol to establish a better system of predicting the carrier's promised date bar (MAE ≈ 0.84 days).
 
+Engineered features using information available at shipping time to help with transit prediction. MAE of 0.537 days compared to the naive promised-days baseline of 0.84. Compared Ridge, Random Forest, Extra Trees, HistGradientBoosting, LightGMB, and XGBoost to find the best features to use, but they all performed similarly, so the original features were still used. Falcon Post was hardest to predict. 
+
+For the carrier recommendation via counterfactual cost/speed scoring, we developed a counterfactual carrier recommendation system using XGBoost-based cost and transit-time predictions, historical lane eligibility, and carrier-specific shipment conditions. Implemented cost-speed scoring to recommend optimal carriers, estimate potential cost and delivery-time savings, and export carrier recommendations and candidate scores.
+
+The quantile "delivery-window" prediction stretch goal turns our transit prediction into a delivery window that's right about 83% of the time. It’s about a day tighter than the promised date +/-1 day, and it holds up on peak season data. The only weak spot is ironclad freight (about 77 to 78%). 
 
 ## 👩🏽‍💻 Setup and Installation
 
@@ -84,7 +90,22 @@ backlog as real signal.
 
 ## 🧠 Model Development
 
+Fixed the deliberate data-quality issues, such as duplicate rows, missing and unit-error weights, etc. Filled missing values with median value for that shipment type. Sorted shipments by the date, using older shipments for training and newer shipments for validation. Used promised days as the prediction and then measured the average error. Created the model using features that weren't dropped ("transit_days", "delivered_on_time", etc). Trained the model using older shipments and then predicted transit days for newer shipments. Compared the predictions to the actual transit days.
 
+Engineered temporal, shipment, dimensional weight, and interaction features to improve transit-time prediction.
+
+Compared six regression models using MAE, RMSE, and within-one-day accuracy, and performed hyperparameter tuning and time-series cross-validation, achieving a best MAE of 0.5366 days with XGBoost.
+
+| Original/Engineered | Model | MAE (days) |
+|---|---|---|
+Original   | Ridge                  | MAE 0.5955
+Original   | Random Forest          | MAE 0.5729
+Original   | Extra Trees            | MAE 0.5759
+Original   | HistGradientBoosting   | MAE 0.5442
+Engineered | Ridge                  | MAE 0.5894
+Engineered | Random Forest          | MAE 0.5702
+Engineered | Extra Trees            | MAE 0.5752
+Engineered | HistGradientBoosting   | MAE 0.5458
 
 ## 📈 Results & Key Findings
 

@@ -92,9 +92,7 @@ backlog as real signal.
 
 Fixed the deliberate data-quality issues, such as duplicate rows, missing and unit-error weights, etc. Filled missing values with median value for that shipment type. Sorted shipments by the date, using older shipments for training and newer shipments for validation. Used promised days as the prediction and then measured the average error. Created the model using features that weren't dropped ("transit_days", "delivered_on_time", etc). Trained the model using older shipments and then predicted transit days for newer shipments. Compared the predictions to the actual transit days.
 
-Engineered temporal, shipment, dimensional weight, and interaction features to improve transit-time prediction.
-
-Compared six regression models using MAE, RMSE, and within-one-day accuracy, and performed hyperparameter tuning and time-series cross-validation, achieving a best MAE of 0.5366 days with XGBoost.
+Engineered temporal, shipment, dimensional weight, and interaction features to improve transit-time prediction. Compared six regression models using MAE, RMSE, and within-one-day accuracy, and performed hyperparameter tuning and time-series cross-validation, achieving a best MAE of 0.5366 days with XGBoost.
 
 | Original/Engineered | Model | MAE (days) |
 |---|---|---|

@@ -192,7 +192,7 @@ From a business perspective, more accurate transit-time predictions, delivery-ri
 
 The project also demonstrated the importance of collaboration, documentation, and connecting technical model performance to real business objectives.
 
-## 🚀 Next Steps
+## Next Steps
 
 - **Model calibration:** Evaluate and improve the reliability of predicted delivery probabilities and delivery windows.
 - **Late-delivery classification:** Further evaluate precision, recall, and classification thresholds for shipments at risk of arriving late.
@@ -204,6 +204,6 @@ The project also demonstrated the importance of collaboration, documentation, an
 
 **Known limitations:** The dataset is synthetic, so performance on real-world shipments has not been established. Aggregate evaluation metrics may also conceal weaker performance across individual carriers, shipping lanes, or shipment modes. Additional validation and calibration would be necessary before operational implementation.
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 Thanks to Arjun Srinivasan at WWEX for advising this project, and to Ayush Amberkar for coaching, along with the Break Through Tech AI Studio program.

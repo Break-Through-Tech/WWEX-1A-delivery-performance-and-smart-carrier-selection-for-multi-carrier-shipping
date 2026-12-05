@@ -63,30 +63,42 @@ by a meaningful margin that holds up across shipment modes and lanes.
 
 ## 📊 Data Exploration
 
-**Dataset:** ShipStation Global Multi-Carrier Shipment Dataset, synthetic and
-fully reproducible by seed. No real customer or carrier data.
+**Dataset:** ShipStation Global Multi-Carrier Shipment Dataset, a synthetic and reproducible dataset representing shipments across multiple carriers, service levels, and shipping lanes. No real customer or carrier data is included.
 
-**Size:** 40,030 training rows and 10,120 test rows, 31 features, spanning 6
-carriers, 6 service levels, and 306 origin-to-destination lanes. Shipments run
-from 2024-01-01 to 2025-12-30.
+| Dataset Characteristic | Value |
+|---|---:|
+| Original training records | 40,030 |
+| Test records | 10,120 |
+| Cleaned Track B records | 39,949 |
+| Features | 31 |
+| Carriers | 6 |
+| Service levels | 6 |
+| Shipping lanes | 306 |
+| Date range | January 2024 – December 2025 |
 
-**Preprocessing.** The dataset carries deliberate quality defects, each handled
-in the loading cell:
+### Data Preprocessing
 
-- Casing and whitespace noise in `carrier` and `service_level`, normalized
-  against a canonical spelling list.
-- Missing and unit-error values in `weight_lbs` and the dimension columns.
-- Malformed ZIPs, preserved as strings so leading zeros survive.
-- Duplicate rows.
+The dataset contained deliberate data-quality issues that needed to be addressed before model training:
 
-**EDA findings.** Transit days are right-skewed and concentrated on a small
-number of integer values. Service level separates transit time far more
-cleanly than raw distance does: the `Overnight` and `TwoDay` tiers hold their
-times across lane lengths, while `Ground` and the LTL tiers spread widely.
-Carriers differ in both average transit time and on-time rate, which is what
-makes a cost-versus-speed recommendation meaningful. Shipping month and day of
-week both move average transit time, pointing at seasonality and weekend
-backlog as real signal.
+- Normalized inconsistent capitalization and whitespace in `carrier` and `service_level`.
+- Addressed missing and incorrect values in shipment weight and dimension columns.
+- Preserved ZIP codes as strings to retain leading zeros.
+- Removed duplicate shipment records.
+- Excluded post-delivery information from predictive features to prevent data leakage.
+
+Shipments were sorted chronologically, with older shipments used for training and newer shipments used for validation. Additional checks ensured that shipment dates did not overlap between the two sets.
+
+For the Track B classifier, 39,949 cleaned records were divided into 31,953 training records and 7,996 validation records.
+
+### Exploratory Data Analysis
+
+- **Transit time:** Transit days are right-skewed and concentrated around integer values.
+- **Service level:** Overnight and TwoDay shipments demonstrate more consistent transit times across shipping distances, while Ground and LTL shipments show greater variation.
+- **Carrier performance:** Carriers differ in average transit times and on-time delivery rates, supporting the need for cost-speed comparisons.
+- **Seasonality:** Shipping month and day of the week influence average transit times.
+- **Delivery outcomes:** Approximately 73% of shipments arrive on time and 27% arrive late.
+
+The imbalance between on-time and late shipments informed the decision to evaluate classification models using ROC-AUC and PR-AUC rather than relying solely on accuracy.
 
 ## 🧠 Model Development
 

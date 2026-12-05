@@ -1,6 +1,6 @@
 # Delivery Performance & Smart Carrier Selection for Multi-Carrier Shipping
 
-Break Through Tech AI Studio — Fall 2026 · Host company: **WWEX (Worldwide Express)**
+Break Through Tech AI Studio - Fall 2026 · Host company: **WWEX (Worldwide Express)**
 
 Predicting realized shipment transit time, and the gap between what carriers
 promise and what they actually deliver, while improving carrier selection.
@@ -110,8 +110,8 @@ Engineered | HistGradientBoosting   | MAE 0.5458
 | Metric | Naive baseline | Model |
 |---|---|---|
 | MAE (days) | 0.841 | **0.546** |
-| RMSE | — | 0.775 |
-| Within ±1 day | — | **86.6%** |
+| RMSE | - | 0.775 |
+| Within ±1 day | - | **86.6%** |
 
 The model reduces average error by about 35% against the promised-date
 baseline, clearing the project's September bar. Nearly seven shipments in

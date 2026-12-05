@@ -1,35 +1,37 @@
 # Delivery Performance & Smart Carrier Selection for Multi-Carrier Shipping
 
-Break Through Tech AI Studio — Fall 2026 · Host company: **WWEX (Worldwide Express)**
+Break Through Tech AI Studio | Fall 2026 | Host Company: **WWEX (Worldwide Express)**
 
-Predicting realized shipment transit time, and the gap between what carriers
-promise and what they actually deliver, while improving carrier selection.
+An industry-sponsored machine learning project developed in collaboration with Worldwide Express (WWEX) through the Break Through Tech AI Studio program. The project focuses on predicting shipment transit times, identifying delivery risks, and improving carrier selection through data-driven modeling.
 
-## 👥 Team Members
+## Team Members
 
 | Name | GitHub Handle | Contribution |
 |---|---|---|
-| Tejas Lalwani | [@Tejaslalwani24](https://github.com/Tejaslalwani24) | Train/validation protocol and baseline (#4); feature engineering and model comparison (#7); carrier recommendation; run calibration and fairness checks |
-| Hannah Mathew | [@hmathew](https://github.com/hmathew) | Address missing values and outliers; error analysis by mode, lane, and carrier (#6); README completion; run calibration and fairness checks |
-| Evelyn Fang | [@fang-evelyn](https://github.com/fang-evelyn) | Address missing values and outliers; error analysis by mode, lane, and carrier (#6); quantile "delivery-window" prediction; run calibration and fairness checks |
-| Sargun Bhatia | [@SargunB](https://github.com/SargunB) | Onboard to the shipping domain; feature engineering and model comparison (#7); run calibration and fairness checks |
-| Andrew Skoblov | [@andrewskoblov](https://github.com/andrewskoblov) | Corrected chronological train/validation split to prevent date leakage ([#10](../../pull/10)); implemented Track B on-time risk classifier, including data preprocessing, leakage prevention, model training and evaluation ([#11](../../pull/11)); achieved 0.891 ROC-AUC and 0.949 PR-AUC using Random Forest; contributed to README documentation |
-| Chiagoziem Onwubuya | [@altairify](https://github.com/altairify) | Onboard to the shipping domain; build the on-time risk classifier; quantile "delivery-window" prediction; run calibration and fairness checks |
+| Tejas Lalwani | [@Tejaslalwani24](https://github.com/Tejaslalwani24) | Train/validation protocol and baseline (#4); feature engineering and model comparison (#7); carrier recommendation; calibration and fairness checks |
+| Hannah Mathew | [@hmathew](https://github.com/hmathew) | Address missing values and outliers; error analysis by mode, lane, and carrier (#6); README completion; calibration and fairness checks |
+| Evelyn Fang | [@fang-evelyn](https://github.com/fang-evelyn) | Address missing values and outliers; error analysis by mode, lane, and carrier (#6); quantile delivery-window prediction; calibration and fairness checks |
+| Sargun Bhatia | [@SargunB](https://github.com/SargunB) | Onboard to the shipping domain; feature engineering and model comparison (#7); calibration and fairness checks |
+| Andrew Skoblov | [@andrewskoblov](https://github.com/andrewskoblov) | Corrected chronological train/validation split to prevent date leakage ([PR #10](../../pull/10)); implemented Track B on-time risk classifier, including data preprocessing, leakage prevention, model training, and evaluation ([PR #11](../../pull/11)); achieved 0.891 ROC-AUC and 0.949 PR-AUC using Random Forest; contributed to README documentation (#16) |
+| Chiagoziem Onwubuya | [@altairify](https://github.com/altairify) | Onboard to the shipping domain; on-time risk classification and late-delivery evaluation ([PR #12](../../pull/12)); quantile delivery-window prediction; calibration and fairness checks |
 
 **Challenge Advisor:** Arjun Srinivasan, SVP AI & Data Science, WWEX ([@arjunsr82](https://github.com/arjunsr82))
+
 **AI Studio Coach:** Ayush Amberkar
 
-## 🎯 Project Highlights
+## Project Highlights
 
-Cleaned deliberate data-quality issues in the provided dataset. Created a clean train/validation protocol to establish a better system of predicting the carrier's promised date bar (MAE ≈ 0.84 days).
+Cleaned deliberate data-quality issues in the provided dataset and established a chronological train/validation protocol to evaluate delivery predictions against the carrier's promised transit-time baseline (MAE of approximately 0.84 days).
 
-Engineered features using information available at shipping time to help with transit prediction. MAE of 0.537 days compared to the naive promised-days baseline of 0.84. Compared Ridge, Random Forest, Extra Trees, HistGradientBoosting, LightGMB, and XGBoost to find the best features to use, but they all performed similarly, so the original features were still used. Falcon Post was hardest to predict. 
+Engineered features using information available at shipping time to improve transit-time prediction. Compared Ridge, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, and XGBoost. XGBoost achieved a best MAE of 0.5366 days compared to the naive promised-days baseline of 0.841 days. Falcon Post was among the most difficult carriers to predict.
 
-For the carrier recommendation via counterfactual cost/speed scoring, we developed a counterfactual carrier recommendation system using XGBoost-based cost and transit-time predictions, historical lane eligibility, and carrier-specific shipment conditions. Implemented cost-speed scoring to recommend optimal carriers, estimate potential cost and delivery-time savings, and export carrier recommendations and candidate scores.
+Developed an on-time delivery risk classifier (Track B) using 39,949 cleaned shipment records. Compared a Dummy baseline, Logistic Regression, and Random Forest using ROC-AUC and PR-AUC. Random Forest achieved the strongest initial classification performance, with a ROC-AUC of 0.891 and PR-AUC of 0.949.
 
-The quantile "delivery-window" prediction stretch goal turns our transit prediction into a delivery window that's right about 83% of the time. It’s about a day tighter than the promised date +/-1 day, and it holds up on peak season data. The only weak spot is ironclad freight (about 77 to 78%). 
+Developed a counterfactual carrier recommendation system using XGBoost-based cost and transit-time predictions, historical lane eligibility, and carrier-specific shipment conditions. Implemented cost-speed scoring to recommend carriers, estimate potential cost and delivery-time savings, and export carrier recommendations and candidate scores.
 
-## 👩🏽‍💻 Setup and Installation
+Developed a quantile delivery-window prediction model that achieved approximately 83% coverage. The predicted delivery windows were approximately one day narrower than the promised-date ±1 day baseline and maintained performance during peak-season periods. Ironclad Freight showed lower coverage of approximately 77–78%.
+
+## Setup and Installation
 
 ```bash
 git clone https://github.com/Break-Through-Tech/WWEX-1A-delivery-performance-and-smart-carrier-selection-for-multi-carrier-shipping.git
@@ -37,109 +39,183 @@ cd WWEX-1A-delivery-performance-and-smart-carrier-selection-for-multi-carrier-sh
 pip install -r requirements.txt
 ```
 
-Then open `WWEX_1A_September_milestones.ipynb`, `WWEX_1A_October_milestones.ipynb`, `WWEX_Stretch_Delivery_Window_FINAL (1).ipynb`, and `track_b_on_time_classifier.ipynb` and run the cells in order. The data ships with the
-repository in `data/` (`train.csv`, `test.csv`), so no separate download is
-needed. ZIP columns must be read as strings or leading zeros are lost; the
-loading cell does this already.
+Open the following notebooks and run the cells in order:
 
-Dependencies: `pandas`, `numpy`, `scikit-learn`, `seaborn`, `matplotlib`.
+- `WWEX_1A_September_milestones.ipynb`
+- `WWEX_1A_October_milestones.ipynb`
+- `track_b_on_time_classifier.ipynb`
+- `WWEX_Stretch_Delivery_Window_FINAL (1).ipynb`
 
-## 🏗️ Project Overview
+The dataset is included in the repository under `data/` (`train.csv` and `test.csv`), so no separate download is required.
 
-WWEX is a third-party logistics provider coordinating parcel and LTL
-(less-than-truckload) freight across multiple carriers. In multi-carrier
-shipping there is a persistent gap between a carrier's published delivery
-promise and its realized transit performance. Merchants quote the promise;
-customers experience the reality.
+ZIP columns must be read as strings to preserve leading zeros.
 
-Our objective is to predict each shipment's actual transit time, and its
-on-time risk, well enough to sharpen merchant-facing delivery estimates and
-to support routing shipments to the carrier offering the best real cost-versus-
-speed trade-off.
+**Libraries used:** `pandas`, `numpy`, `scikit-learn`, `seaborn`, `matplotlib`, `xgboost`, and `lightgbm`.
 
-The success bar is set by the carriers themselves: beat the naive strategy of
-simply repeating the promised date, which carries an MAE of roughly 0.84 days,
-by a meaningful margin that holds up across shipment modes and lanes.
+**Development tools:** Python, Jupyter Notebook, Google Colab, and GitHub.
 
-## 📊 Data Exploration
+## Project Overview
 
-**Dataset:** ShipStation Global Multi-Carrier Shipment Dataset, synthetic and
-fully reproducible by seed. No real customer or carrier data.
+WWEX is a third-party logistics provider coordinating parcel and LTL (less-than-truckload) freight across multiple carriers. In multi-carrier shipping, there is a persistent gap between a carrier's published delivery promise and its actual transit performance. Merchants quote the promise, while customers experience the actual delivery time.
 
-**Size:** 40,030 training rows and 10,120 test rows, 31 features, spanning 6
-carriers, 6 service levels, and 306 origin-to-destination lanes. Shipments run
-from 2024-01-01 to 2025-12-30.
+Our objective is to predict shipment transit times and on-time delivery risks to improve merchant-facing delivery estimates and support carrier selection based on cost and speed.
 
-**Preprocessing.** The dataset carries deliberate quality defects, each handled
-in the loading cell:
+The project consists of four main components:
 
-- Casing and whitespace noise in `carrier` and `service_level`, normalized
-  against a canonical spelling list.
-- Missing and unit-error values in `weight_lbs` and the dimension columns.
-- Malformed ZIPs, preserved as strings so leading zeros survive.
-- Duplicate rows.
+- **Track A: Transit-Time Regression:** Predict actual shipment transit times more accurately than carrier estimates.
+- **Track B: On-Time Risk Classification:** Predict whether shipments will arrive on time or be delayed.
+- **Carrier Recommendation:** Evaluate alternative carriers based on predicted shipping costs and transit times.
+- **Delivery-Window Prediction:** Provide realistic delivery windows rather than relying on a single estimated arrival date.
 
-**EDA findings.** Transit days are right-skewed and concentrated on a small
-number of integer values. Service level separates transit time far more
-cleanly than raw distance does: the `Overnight` and `TwoDay` tiers hold their
-times across lane lengths, while `Ground` and the LTL tiers spread widely.
-Carriers differ in both average transit time and on-time rate, which is what
-makes a cost-versus-speed recommendation meaningful. Shipping month and day of
-week both move average transit time, pointing at seasonality and weekend
-backlog as real signal.
+The primary regression objective is to outperform the naive strategy of using the carrier's promised transit time, which has an MAE of approximately 0.84 days.
 
-## 🧠 Model Development
+## Data Exploration
 
-Fixed the deliberate data-quality issues, such as duplicate rows, missing and unit-error weights, etc. Filled missing values with median value for that shipment type. Sorted shipments by the date, using older shipments for training and newer shipments for validation. Used promised days as the prediction and then measured the average error. Created the model using features that weren't dropped ("transit_days", "delivered_on_time", etc). Trained the model using older shipments and then predicted transit days for newer shipments. Compared the predictions to the actual transit days.
+**Dataset:** ShipStation Global Multi-Carrier Shipment Dataset, a reproducible synthetic dataset representing multi-carrier shipping scenarios, shipment characteristics, carrier performance, and delivery outcomes.
 
-Engineered temporal, shipment, dimensional weight, and interaction features to improve transit-time prediction. Compared six regression models using MAE, RMSE, and within-one-day accuracy, and performed hyperparameter tuning and time-series cross-validation, achieving a best MAE of 0.5366 days with XGBoost.
+**Size:** 40,030 training rows and 10,120 test rows, 31 features, spanning 6 carriers, 6 service levels, and 306 origin-to-destination lanes. Shipments run from 2024-01-01 to 2025-12-30.
+
+### Data Preprocessing
+
+The dataset contains deliberate data-quality issues that were addressed during preprocessing:
+
+- Inconsistent casing and whitespace in `carrier` and `service_level`, normalized against canonical spelling lists.
+- Missing and unit-error values in `weight_lbs` and shipment dimension columns.
+- Malformed ZIP codes, preserved as strings to maintain leading zeros.
+- Duplicate shipment records.
+- Missing numerical values addressed using median values by shipment type.
+
+### Exploratory Data Analysis
+
+Transit days are right-skewed and concentrated on a small number of integer values. Service level separates transit time more clearly than raw distance. Overnight and TwoDay services maintain relatively consistent transit times across lane lengths, while Ground and LTL services show greater variation.
+
+Carriers differ in both average transit time and on-time delivery rates, supporting the need for cost-versus-speed carrier recommendations.
+
+Shipping month and day of the week also influence average transit time, indicating potential seasonal and weekly patterns.
+
+Approximately 73% of shipments arrive on time, while 27% arrive late, making appropriate classification evaluation metrics important.
+
+## Model Development
+
+### Training and Validation Protocol
+
+Shipments were sorted chronologically, using older shipments for training and newer shipments for validation.
+
+The initial split was corrected to prevent shipments from the same date from appearing in both training and validation datasets. Validation checks were added to ensure that shipment dates did not overlap between the two datasets.
+
+Features that would only be available after delivery were excluded from model inputs to prevent data leakage.
+
+### Track A: Transit-Time Regression
+
+The carrier's promised transit time was used as the naive baseline. Machine learning models were then trained on historical shipment records to predict actual transit times.
+
+Temporal, shipment, dimensional weight, and interaction features were engineered to improve transit-time prediction.
+
+Six regression models were compared using MAE, RMSE, and within-one-day accuracy. Hyperparameter tuning and time-series cross-validation were also performed.
 
 | Original/Engineered | Model | MAE (days) |
-|---|---|---|
-Original   | Ridge                  | MAE 0.5955
-Original   | Random Forest          | MAE 0.5729
-Original   | Extra Trees            | MAE 0.5759
-Original   | HistGradientBoosting   | MAE 0.5442
-Engineered | Ridge                  | MAE 0.5894
-Engineered | Random Forest          | MAE 0.5702
-Engineered | Extra Trees            | MAE 0.5752
-Engineered | HistGradientBoosting   | MAE 0.5458
+|---|---|---:|
+| Original | Ridge | 0.5955 |
+| Original | Random Forest | 0.5729 |
+| Original | Extra Trees | 0.5759 |
+| Original | HistGradientBoosting | 0.5442 |
+| Engineered | Ridge | 0.5894 |
+| Engineered | Random Forest | 0.5702 |
+| Engineered | Extra Trees | 0.5752 |
+| Engineered | HistGradientBoosting | 0.5458 |
 
-## 📈 Results & Key Findings
+Further model comparison and hyperparameter tuning achieved a best MAE of 0.5366 days using XGBoost.
 
-| Metric | Naive baseline | Model |
-|---|---|---|
+### Track B: On-Time Risk Classification
+
+The Track B classifier predicts whether a shipment will arrive by its promised delivery date using the `delivered_on_time` target variable.
+
+The classification pipeline included:
+
+- Cleaning the original 40,030 shipment records, resulting in 39,949 usable records.
+- Normalizing inconsistent carrier and service-level labels, addressing missing and incorrect values, and removing duplicates.
+- Applying the chronological train/validation protocol established in Issue #4.
+- Using 31,953 shipment records for training and 7,996 for validation.
+- Excluding post-delivery features, including `transit_days`, to prevent data leakage.
+- Adding validation checks for overlapping shipment dates and excluded features.
+- Training and comparing a Dummy baseline, Logistic Regression, and Random Forest.
+- Evaluating classification performance using ROC-AUC and PR-AUC due to the imbalanced target distribution.
+
+Additional late-delivery evaluation was developed to assess classification performance on the minority class.
+
+**Implementation:** `track_b_on_time_classifier.ipynb`
+
+**Related pull requests:**
+
+- [PR #10: Fix date leakage in the train/validation split and update README](../../pull/10)
+- [PR #11: Implement Track B on-time risk classifier](../../pull/11)
+- [PR #12: Late delivery evaluation](../../pull/12)
+
+### Stretch Goal: Counterfactual Carrier Recommendation
+
+The carrier recommendation system uses predicted shipping costs and transit times to evaluate alternative eligible carriers for a shipment.
+
+XGBoost-based predictions, historical lane eligibility, and carrier-specific shipment conditions are used to score potential carrier options based on cost and speed.
+
+The system generates carrier recommendations and estimates potential shipping cost and transit-time savings.
+
+### Stretch Goal: Delivery-Window Prediction
+
+Quantile regression was used to estimate delivery windows rather than relying on a single predicted arrival date.
+
+This approach accounts for uncertainty in shipment transit times and helps merchants communicate more reliable delivery expectations to customers.
+
+## Results & Key Findings
+
+### Track A: Transit-Time Regression
+
+| Metric | Naive Baseline | Initial Model |
+|---|---:|---:|
 | MAE (days) | 0.841 | **0.546** |
-| RMSE | — | 0.775 |
-| Within ±1 day | — | **86.6%** |
+| RMSE | N/A | 0.775 |
+| Within ±1 day | N/A | **86.6%** |
 
-The model reduces average error by about 35% against the promised-date
-baseline, clearing the project's September bar. Nearly seven shipments in
-eight land within a day of the prediction.
+The initial model reduced average prediction error by approximately 35% compared to the promised-date baseline. Approximately 86.6% of predictions were within one day of the actual transit time.
 
-The naive baseline's 0.841 MAE is itself the headline business finding: the
-carriers' own published promises are off by roughly a day on average, which is
-the gap this project exists to close.
+Further model comparison and hyperparameter tuning produced a best MAE of 0.5366 days using XGBoost, reducing mean absolute error by approximately 36.2% compared to the naive baseline.
 
-## 🚀 Next Steps
+### Track B: On-Time Risk Classification
 
-- **On-time risk classifier (Track B).** Predict `delivered_on_time` directly,
-  evaluated with ROC-AUC and PR-AUC rather than accuracy, since the classes are
-  roughly 73/27.
-- **Feature engineering and model comparison (Track A).** Lane-level and
-  carrier-level aggregates, and a comparison against alternative regressors.
-- **Error analysis** by shipment mode, lane, and carrier, to find where the
-  model is weakest rather than reporting a single pooled number.
-- **Stretch:** counterfactual carrier recommendation scoring every eligible
-  carrier on cost versus speed; quantile regression for calibrated P50–P90
-  delivery windows instead of a point estimate.
+Initial classification results from PR #11:
 
-**Known limitations.** The model is validated on one forward-in-time split, so
-the estimate carries no variance bound. Performance is reported pooled, so a
-lane or carrier where it fails badly would currently be invisible. The data is
-synthetic, which means real-world distribution shift is untested.
+| Model | ROC-AUC | PR-AUC |
+|---|---:|---:|
+| Logistic Regression | 0.884 | 0.946 |
+| Random Forest | **0.891** | **0.949** |
 
-## 🙏 Acknowledgements
+Random Forest achieved the strongest initial classification performance among the evaluated models.
 
-Thanks to Arjun Srinivasan at WWEX for advising this project, and to Ayush
-Amberkar for coaching, along with the Break Through Tech AI Studio program.
+The ROC-AUC results demonstrate the model's ability to distinguish between on-time and late shipments. The reported PR-AUC uses on-time delivery as the positive class.
+
+Additional late-delivery evaluation supports a better understanding of how effectively the classifier identifies shipments at risk of delay.
+
+### Delivery-Window Prediction
+
+The quantile delivery-window model achieved approximately 83.4% coverage, exceeding the 80% coverage target while providing narrower delivery windows than the promised-date baseline.
+
+Performance remained generally consistent during peak-season periods, with opportunities to improve coverage for Ironclad Freight.
+
+## Business Impact
+
+- **Improved Customer Experience:** More accurate delivery predictions can help merchants communicate realistic delivery expectations.
+- **Enhanced Operational Efficiency:** Identifying shipments at risk of delays can help businesses proactively address potential disruptions.
+- **Data-Driven Carrier Selection:** Comparing predicted costs and transit times supports more informed shipping decisions.
+- **Reduced Delivery Uncertainty:** Delivery-window predictions provide customers with a more realistic range of expected arrival dates.
+
+## Future Improvements
+
+- Enhance model calibration and evaluate performance across carriers, shipment modes, and shipping lanes.
+- Refine late-delivery risk predictions to support proactive shipment management.
+- Further optimize carrier recommendations based on shipping costs and transit times.
+- Improve delivery-window predictions across varying shipping conditions.
+- Extend model validation to operational shipment data.
+- Explore integration opportunities within existing logistics and carrier selection workflows.
+
+## Acknowledgements
+
+Thank you to Arjun Srinivasan at Worldwide Express for advising this project, Ayush Amberkar for coaching, and the Break Through Tech AI Studio program for providing the opportunity to apply machine learning to an industry logistics challenge.

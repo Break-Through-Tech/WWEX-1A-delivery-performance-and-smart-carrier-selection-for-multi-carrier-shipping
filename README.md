@@ -142,6 +142,10 @@ XGBoost achieved the lowest reported validation MAE of 0.5366 days, representing
 
 Approximately 87.71% of its predictions were within one day of the actual shipment transit time.
 
+![Regression Model Comparison](regression_model_comparison.png)
+
+*Figure 3: Comparison of regression models based on validation MAE, with lower values indicating better predictive performance.*
+
 ### Feature Importance
 
 Permutation feature importance was evaluated using the original-feature HistGradientBoosting model.
@@ -156,6 +160,10 @@ Permutation feature importance was evaluated using the original-feature HistGrad
 | Carrier congestion | 0.0546 |
 
 Promised transit time was the strongest predictor, followed by carrier and shipping distance. Although the carrier's promised transit time was not sufficiently accurate on its own, it remained valuable when combined with other shipment characteristics.
+
+![Permutation Feature Importance](feature_importance.png)
+
+*Figure 4: Permutation feature importance for the original-feature HistGradientBoosting model. Promised transit days, carrier, and distance were the three most influential predictors.*
 
 ### Track B: On-Time Risk Classification
 

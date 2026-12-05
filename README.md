@@ -98,6 +98,14 @@ For the Track B classifier, 39,949 cleaned records were divided into 31,953 trai
 - **Seasonality:** Shipping month and day of the week influence average transit times.
 - **Delivery outcomes:** Approximately 73% of shipments arrive on time and 27% arrive late.
 
+![Distribution of Transit Days](transit_days_distribution.png)
+
+*Figure 1: Shipment transit times are right-skewed, with most shipments concentrated around shorter transit durations.*
+
+![Transit Days by Service Level](transit_by_service.png)
+
+*Figure 2: Transit-time distributions vary across service levels, with expedited services generally demonstrating more consistent delivery times.*
+
 The imbalance between on-time and late shipments informed the decision to evaluate classification models using ROC-AUC and PR-AUC rather than relying solely on accuracy.
 
 ## Model Development

@@ -13,7 +13,7 @@ promise and what they actually deliver, while improving carrier selection.
 | Hannah Mathew | [@hmathew](https://github.com/hmathew) | Address missing values and outliers; error analysis by mode, lane, and carrier (#6); README completion; run calibration and fairness checks |
 | Evelyn Fang | [@fang-evelyn](https://github.com/fang-evelyn) | Address missing values and outliers; error analysis by mode, lane, and carrier (#6); quantile "delivery-window" prediction; run calibration and fairness checks |
 | Sargun Bhatia | [@SargunB](https://github.com/SargunB) | Onboard to the shipping domain; feature engineering and model comparison (#7); run calibration and fairness checks |
-| Andrew Skoblov | [@andrewskoblov](https://github.com/andrewskoblov) | Train/validation protocol and baseline (#4); build the on-time risk classifier; README completion; run calibration and fairness checks |
+| Andrew Skoblov | [@andrewskoblov](https://github.com/andrewskoblov) | Corrected the chronological train/validation split to prevent date leakage (#4); developed and evaluated the on-time risk classifier using Logistic Regression and Random Forest; achieved 0.891 ROC-AUC and 0.949 PR-AUC; contributed to README documentation (#16); run calibration and fairness checks |
 | Chiagoziem Onwubuya | [@altairify](https://github.com/altairify) | Onboard to the shipping domain; build the on-time risk classifier; quantile "delivery-window" prediction; run calibration and fairness checks |
 
 **Challenge Advisor:** Arjun Srinivasan, SVP AI & Data Science, WWEX ([@arjunsr82](https://github.com/arjunsr82))
